@@ -1,6 +1,11 @@
 console.log("Email reply extension loaded");
 const observer = new MutationObserver((mutations) => {
 
+    function injectButton() {
+
+    }
+
+
     for(const mutation of mutations) {
         const addedNodes = Array.from(mutation.addedNodes);
         const hasComposeElements= addedNodes.some(node =>
@@ -14,3 +19,4 @@ const observer = new MutationObserver((mutations) => {
 
     }
 });
+observer.observe(document.body, { childList: true, subtree: true });
